@@ -22,10 +22,10 @@
 - [x] Unit tests and `demos/anim_motion.py`
 
 ## Phase 3 — `pv-frames`
-- [ ] `AnimatedSprite` + image list, sheet slicing, procedural callback sources
-- [ ] Named clips + `play(name)`
-- [ ] `SpriteShape` wrapper
-- [ ] Unit tests and `demos/frames_flipbook.py`
+- [x] `AnimatedSprite` + image list, sheet slicing, procedural callback sources
+- [x] Named clips + `play(name)`
+- [x] `SpriteShape` wrapper
+- [x] Unit tests and `demos/frames_flipbook.py`
 
 ## Phase 4 — `pv-render`  (Milestone: v0.1)
 - [ ] `mp4.py` (`imageio` + `imageio-ffmpeg`)
