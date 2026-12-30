@@ -9,11 +9,11 @@
 - [x] `uv sync --all-packages`, `uv run pytest`, `uv run ruff check .`, and `uv build --package pv-core` verified
 
 ## Phase 1 — `pv-core`
-- [ ] `color.py` (`#hex`, `rgb()`, `rgba()`, named colors → RGBA)
-- [ ] `path.py` (`Path`: `move_to`, `line_to`, `quad_to`, `cubic_to`, `close`, `sample`)
-- [ ] `shapes.py` (`Rect`, `Circle`, `Ellipse`, `Polygon`, `Line`, `Text`, `Image`, `PathShape`)
-- [ ] `canvas.py` (`Canvas`, z-order, `render_frame`, `save_frame`)
-- [ ] Unit tests and `demos/core_poster.py`
+- [x] `color.py` (`#hex`, `rgb()`, `rgba()`, named colors → RGBA)
+- [x] `path.py` (`Path`: `move_to`, `line_to`, `quad_to`, `cubic_to`, `close`, `sample`)
+- [x] `shapes.py` (`Rect`, `Circle`, `Ellipse`, `Polygon`, `Line`, `Text`, `Image`, `PathShape`)
+- [x] `canvas.py` (`Canvas`, z-order, `render_frame`, `save_frame`)
+- [x] Unit tests and `demos/core_poster.py`
 
 ## Phase 2 — `pv-anim`
 - [ ] `easing.py`
