@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — paintvid | Frequently Asked Questions</title>
+  <meta name="description" content="Frequently asked questions about paintvid: installation, MP4/GIF rendering, Python version support, JSON-to-MP4 automation, diagram layouts, camera narration, and PyPI publishing.">
+  <meta name="keywords" content="paintvid FAQ, pip install paintvid, Python video generator FAQ, animated diagram questions, imageio-ffmpeg, JSON to MP4, Mayank Choudhary">
+  <meta name="author" content="Mayank Choudhary">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mayank170906.github.io/pv-diagram/faq.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="paintvid">
+  <meta property="og:title" content="FAQ — paintvid | Frequently Asked Questions">
+  <meta property="og:description" content="Answers to common questions about installing, using, and automating animated technical diagrams with paintvid.">
+  <meta property="og:url" content="https://mayank170906.github.io/pv-diagram/faq.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FAQ — paintvid">
+  <meta name="twitter:description" content="Frequently asked questions about paintvid, the Python animated diagram and video generator.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is paintvid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "paintvid is a lightweight, script-driven Python video generator built for animated software-engineering diagrams, keyframe motion graphics, sprite flipbooks, and narrated walkthrough MP4s."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install paintvid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run pip install paintvid (or uv add paintvid). It installs all 7 modules (pv_core, pv_anim, pv_frames, pv_render, pv_diagram, pv_focus, pv_dsl), runtime dependencies, and the paintvid CLI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install ffmpeg separately?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. paintvid depends on imageio-ffmpeg, which bundles an ffmpeg binary automatically for H.264 MP4 export on Windows, macOS, and Linux."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Python versions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "paintvid requires Python 3.10 or newer and is tested on Python 3.12."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can an AI or script generate videos without writing Python?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use pv-dsl to define canvas, shapes, diagrams, and story steps in JSON, then render with one command: paintvid scene.json out.mp4."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does paintvid keep captions sharp when zooming the camera?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. pv-focus draws bottom caption pills in screen space after the camera zoom/pan transform, so text stays crisp at every zoom level."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who developed paintvid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "paintvid is developed by Mayank Choudhary."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="mobile-toggle" class="mobile-toggle" type="button">Menu</button>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">P</div>
+      <div>
+        <span class="brand-title">paintvid</span>
+        <span class="brand-sub">FAQ &amp; Help</span>
+      </div>
+    </div>
+
+    <input id="doc-search" class="search-box" type="search" placeholder="Search questions...">
+
+    <nav class="nav-group">
+      <div class="nav-label">Pages</div>
+      <a class="nav-link" href="index.html">Home &amp; Overview</a>
+      <a class="nav-link" href="features.html">What It Can Do</a>
+      <a class="nav-link" href="docs.html">Full Documentation</a>
+      <a class="nav-link active" href="faq.html">FAQ</a>
+
+      <div class="nav-label">Sections</div>
+      <a class="nav-link" href="#general">General Questions</a>
+      <a class="nav-link" href="#technical">Technical &amp; Usage</a>
+      <a class="nav-link" href="#troubleshooting">Troubleshooting</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="features.html">What It Can Do</a>
+      <a href="docs.html">Full Documentation</a>
+      <a class="current" href="faq.html">FAQ</a>
+      <a href="https://pypi.org/project/paintvid/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+      <a href="https://github.com/Mayank170906/pv-diagram" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+
+    <div class="hero">
+      <h1>Frequently Asked Questions</h1>
+      <p>Quick answers about installing, animating, rendering, and automating technical diagrams with <code>paintvid</code>.</p>
+    </div>
+
+    <section id="general">
+      <h2>General Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is paintvid?</summary>
+          <p><code>paintvid</code> is a structured, script-driven Python video generator whose flagship feature is animated software-engineering diagrams. It combines 7 cleanly layered modules into one PyPI package so you can go from Python code or JSON straight to PNG, GIF, or H.264 MP4.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I install paintvid?</summary>
+          <p>Run <code>pip install paintvid</code> (or <code>uv add paintvid</code>). That installs <code>pv_core</code>, <code>pv_anim</code>, <code>pv_frames</code>, <code>pv_render</code>, <code>pv_diagram</code>, <code>pv_focus</code>, <code>pv_dsl</code>, all runtime dependencies, and the <code>paintvid</code> CLI command.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What Python versions are supported?</summary>
+          <p><code>paintvid</code> requires <strong>Python 3.10+</strong> and is developed and tested on Python 3.12.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who built paintvid?</summary>
+          <p><code>paintvid</code> is developed by <strong>Mayank Choudhary</strong>. Connect on <a href="https://www.linkedin.com/in/mayank170906/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://github.com/Mayank170906/pv-diagram" target="_blank" rel="noopener noreferrer">GitHub</a>, or <a href="https://www.instagram.com/_roshan179/" target="_blank" rel="noopener noreferrer">Instagram (@_roshan179)</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="technical">
+      <h2>Technical &amp; Usage</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do I need to install ffmpeg separately?</summary>
+          <p>No. <code>paintvid</code> depends on <code>imageio-ffmpeg</code>, which ships a prebuilt ffmpeg binary automatically for MP4 encoding on Windows, macOS, and Linux.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I generate videos from JSON without writing Python?</summary>
+          <p>Yes! Define your canvas, shapes, diagram nodes/edges, and story walkthrough steps in a JSON file, then run:</p>
+          <pre><code>paintvid scene.json out.mp4</code></pre>
+        </details>
+        <details class="faq-item">
+          <summary>How do arrows follow moving nodes?</summary>
+          <p><code>Arrow</code> resolves <code>from_node.anchor(name, t=t)</code> and <code>to_node.anchor(name, t=t)</code> dynamically on every frame using <code>node.resolve(t)</code>. If a node moves via keyframes, its arrows stay attached automatically.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why are captions still sharp when the camera zooms in?</summary>
+          <p><code>pv-focus</code> applies the camera translate/zoom transform to the scene first, then draws caption pills in screen space on top — so caption text is never blurry.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What diagram types are supported out of the box?</summary>
+          <p>Five high-level builders are included: <code>build_architecture</code>, <code>build_component</code>, <code>build_sequence</code> (vertical lifelines + growing messages), <code>build_dataflow</code>, and <code>build_class</code> — plus deterministic <code>row</code>, <code>column</code>, <code>grid</code>, and <code>tree</code> layouts.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>I imported <code>pv_anim</code> and called <code>canvas.render("out.mp4")</code>, but got AttributeError.</summary>
+          <p>Make sure you also <code>import pv_render</code> before calling <code>canvas.render(...)</code>. Importing <code>pv_render</code> attaches the <code>.render()</code> method onto <code>pv_anim.Canvas</code>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>My JSON scene fails with <code>SceneValidationError</code>.</summary>
+          <p><code>pv-dsl</code> includes the exact JSON path in the error message (for example, <code>scene.shapes[0]: missing required field 'type'</code> or <code>scene.story[0].focus: unknown node id 'missing'</code>). Check that path in your JSON file.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I make rendering faster while prototyping?</summary>
+          <p>Lower the FPS or render a single PNG frame at timestamp <code>t</code> with <code>canvas.save_frame("preview.png", t=2.0)</code> or <code>paintvid scene.json preview.png --start 2.0</code>.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>Developed by <strong>Mayank Choudhary</strong> • <code>paintvid</code> documentation</div>
+        <div class="social-links">
+          <a href="https://pypi.org/project/paintvid/" target="_blank" rel="noopener noreferrer">PyPI</a>
+          <a href="https://github.com/Mayank170906/pv-diagram" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/mayank170906/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/_roshan179/" target="_blank" rel="noopener noreferrer">Instagram (@_roshan179)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

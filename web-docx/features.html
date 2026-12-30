@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What paintvid Can Do — Features &amp; Use Cases | Python Animated Diagram Generator</title>
+  <meta name="description" content="Explore everything paintvid can do: animated architecture diagrams, sequence diagrams, data-flow packets, sprite-sheet flipbooks, camera zoom &amp; spotlight narration, and one-command JSON-to-MP4 video generation in Python.">
+  <meta name="keywords" content="paintvid features, Python animated architecture diagram, sequence diagram video, code-driven video generator, JSON to MP4, technical explainer videos, Mayank Choudhary">
+  <meta name="author" content="Mayank Choudhary">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mayank170906.github.io/pv-diagram/features.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="paintvid">
+  <meta property="og:title" content="What paintvid Can Do — Features &amp; Use Cases">
+  <meta property="og:description" content="Build animated architecture diagrams, sequence flows, flipbooks, and narrated walkthrough MP4s from Python or JSON.">
+  <meta property="og:url" content="https://mayank170906.github.io/pv-diagram/features.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What paintvid Can Do — Features &amp; Use Cases">
+  <meta name="twitter:description" content="Animated software-engineering diagrams, sprite flipbooks, camera zoom/spotlight, and JSON-to-MP4 in pure Python.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What paintvid Can Do — Features & Use Cases",
+    "description": "Overview of animated diagram, keyframe motion, sprite-sheet, camera narration, and JSON-to-MP4 features in paintvid.",
+    "author": {
+      "@type": "Person",
+      "name": "Mayank Choudhary",
+      "url": "https://github.com/Mayank170906"
+    },
+    "url": "https://mayank170906.github.io/pv-diagram/features.html"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="mobile-toggle" class="mobile-toggle" type="button">Menu</button>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">P</div>
+      <div>
+        <span class="brand-title">paintvid</span>
+        <span class="brand-sub">Features &amp; Use Cases</span>
+      </div>
+    </div>
+
+    <input id="doc-search" class="search-box" type="search" placeholder="Search features...">
+
+    <nav class="nav-group">
+      <div class="nav-label">Pages</div>
+      <a class="nav-link" href="index.html">Home &amp; Overview</a>
+      <a class="nav-link active" href="features.html">What It Can Do</a>
+      <a class="nav-link" href="docs.html">Full Documentation</a>
+      <a class="nav-link" href="faq.html">FAQ</a>
+
+      <div class="nav-label">On This Page</div>
+      <a class="nav-link" href="#capabilities">Core Capabilities</a>
+      <a class="nav-link" href="#use-cases">Real-World Use Cases</a>
+      <a class="nav-link" href="#comparison">Why paintvid?</a>
+      <a class="nav-link" href="#ai-workflow">AI / JSON Workflow</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a class="current" href="features.html">What It Can Do</a>
+      <a href="docs.html">Full Documentation</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://pypi.org/project/paintvid/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+      <a href="https://github.com/Mayank170906/pv-diagram" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+
+    <div class="hero">
+      <h1>What <code>paintvid</code> Can Do</h1>
+      <p>
+        Turn architecture specs, system flows, code ideas, or JSON files into crisp, deterministic
+        <strong>PNG posters, looping GIFs, and H.264 MP4 videos</strong> — without touching a video editor.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="docs.html">Read Full Docs</a>
+        <a class="btn" href="faq.html">View FAQ</a>
+        <a class="btn" href="https://pypi.org/project/paintvid/" target="_blank" rel="noopener noreferrer">pip install paintvid</a>
+      </div>
+    </div>
+
+    <section id="capabilities">
+      <h2>Core Capabilities</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h4>1. Vector Shapes &amp; Posters</h4>
+          <p><code>Rect</code>, <code>Circle</code>, <code>Ellipse</code>, <code>Polygon</code>, <code>Line</code>, <code>Text</code> with background pills, cached <code>Image</code> scaling, and Bezier <code>PathShape</code>.</p>
+        </div>
+        <div class="card">
+          <h4>2. Keyframe Animation</h4>
+          <p>Animate position, color, opacity, scale, and rotation with 7 easing curves (<code>linear</code>, <code>ease_in_out</code>, cubic, <code>hold</code>) and visibility windows.</p>
+        </div>
+        <div class="card">
+          <h4>3. Godot-Style Sprites</h4>
+          <p>Load flipbooks from image lists, slice grid sprite sheets automatically, or generate procedural frames via a Python callback with named clips.</p>
+        </div>
+        <div class="card">
+          <h4>4. Animated Technical Diagrams</h4>
+          <p><code>ModuleNode</code>, <code>ClassNode</code>, <code>ServiceNode</code>, <code>DbNode</code>, and <code>ActorNode</code> with N/E/S/W/center anchors and arrows that grow progressively with moving packets.</p>
+        </div>
+        <div class="card">
+          <h4>5. Camera &amp; Spotlight Narration</h4>
+          <p>Zoom smoothly into any node, dim surrounding components, keep bottom captions razor-sharp in screen space, and chain everything declaratively with <code>Story</code>.</p>
+        </div>
+        <div class="card">
+          <h4>6. Real Video Export</h4>
+          <p>One-line export to H.264 <code>.mp4</code> (via <code>imageio-ffmpeg</code>), looping <code>.gif</code> (via Pillow), or single-frame <code>.png</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="use-cases">
+      <h2>Real-World Use Cases</h2>
+      <table>
+        <thead>
+          <tr><th>Use Case</th><th>Modules Used</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>System Design Explainers</strong></td><td><code>pv-diagram</code> + <code>pv-focus</code> + <code>pv-render</code></td><td>Narrated MP4 walkthrough zooming into API, services, and DB.</td></tr>
+          <tr><td><strong>OAuth / API Sequence Videos</strong></td><td><code>build_sequence</code> + <code>Arrow.grow</code></td><td>MP4/GIF showing step-by-step request and dotted response lifelines.</td></tr>
+          <tr><td><strong>Data Pipeline Visualizations</strong></td><td><code>ModuleNode</code>, <code>DbNode</code>, Bezier <code>Arrow.packet</code></td><td>Animated data packets flowing through Kafka, workers, and warehouse.</td></tr>
+          <tr><td><strong>UML Class Hierarchy Slides</strong></td><td><code>ClassNode</code> + deterministic <code>tree()</code> layout</td><td>High-DPI PNG poster for docs, READMEs, or presentations.</td></tr>
+          <tr><td><strong>AI-Generated Explainer Clips</strong></td><td><code>pv-dsl</code> CLI + JSON templates</td><td>One-command JSON → MP4 pipeline drivable by any LLM or script.</td></tr>
+          <tr><td><strong>2D Sprite / Flipbook Clips</strong></td><td><code>pv-frames</code> + <code>pv-render</code></td><td>Looping GIF/MP4 from sprite sheets or procedural callbacks.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="comparison">
+      <h2>Why <code>paintvid</code> Instead of Heavy Frameworks?</h2>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th><code>paintvid</code></th><th>Manual Video Editors</th><th>Heavy Game / Render Engines</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Version-controlled in Git</td><td>Yes (plain Python / JSON)</td><td>No (binary projects)</td><td>Partial</td></tr>
+          <tr><td>Deterministic diagram layouts</td><td>Yes (<code>row</code>, <code>column</code>, <code>grid</code>, <code>tree</code>)</td><td>Manual dragging</td><td>Custom code needed</td></tr>
+          <tr><td>Zero scene tree / zero editor</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>AI / LLM friendly JSON → MP4</td><td>Built-in (<code>pv-dsl</code>)</td><td>No</td><td>No</td></tr>
+          <tr><td>Install size &amp; setup</td><td><code>pip install paintvid</code></td><td>GBs + manual install</td><td>Heavy system deps</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ai-workflow">
+      <h2>One-Command AI / JSON Workflow</h2>
+      <p>Because <code>pv-dsl</code> sits cleanly on top of the Python API, any developer or AI agent can emit a JSON scene and render a video immediately:</p>
+      <pre><code>pip install paintvid
+paintvid templates/walkthrough.json walkthrough.mp4</code></pre>
+      <div class="callout ok">
+        Ready to see every class, method, and parameter? Head over to <a href="docs.html"><strong>Full Documentation →</strong></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>Developed by <strong>Mayank Choudhary</strong> • <code>paintvid</code> documentation</div>
+        <div class="social-links">
+          <a href="https://pypi.org/project/paintvid/" target="_blank" rel="noopener noreferrer">PyPI</a>
+          <a href="https://github.com/Mayank170906/pv-diagram" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/mayank170906/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/_roshan179/" target="_blank" rel="noopener noreferrer">Instagram (@_roshan179)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
