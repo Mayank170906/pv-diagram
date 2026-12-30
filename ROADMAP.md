@@ -40,11 +40,11 @@
 - [x] Builders (architecture, component, sequence, dataflow, class)
 - [x] Unit tests and `demos/diagram_arch.py`
 
-## Phase 6 — `pv-focus`  (Milestone: v0.2)
-- [ ] `Camera` (`pan_to`, `zoom_to`, `follow`)
-- [ ] Spotlight (`highlight`, `dim`)
-- [ ] `Story` timeline expansion
-- [ ] Unit tests and `demos/story_arch.py`
+## Phase 6 — `pv-focus`  (Milestone: v0.2 COMPLETE)
+- [x] `Camera` (`pan_to`, `zoom_to`, `follow`)
+- [x] Spotlight (`highlight`, `dim`)
+- [x] `Story` timeline expansion
+- [x] Unit tests and `demos/story_arch.py`
 
 ## Phase 7 — `pv-dsl`  (Milestone: v0.3)
 - [ ] Schema and `load_scene`
