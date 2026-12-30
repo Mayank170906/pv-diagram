@@ -16,10 +16,10 @@
 - [x] Unit tests and `demos/core_poster.py`
 
 ## Phase 2 — `pv-anim`
-- [ ] `easing.py`
-- [ ] `keyframes.py`
-- [ ] `timeline.py`
-- [ ] Unit tests and `demos/anim_motion.py`
+- [x] `easing.py`
+- [x] `keyframes.py`
+- [x] `timeline.py`
+- [x] Unit tests and `demos/anim_motion.py`
 
 ## Phase 3 — `pv-frames`
 - [ ] `AnimatedSprite` + image list, sheet slicing, procedural callback sources
