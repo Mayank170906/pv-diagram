@@ -1,6 +1,6 @@
 [project]
 name = "paintvid"
-version = "0.1.0"
+version = "0.1.1"
 description = "Structured, script-driven video generator with animated technical diagrams"
 readme = "README.md"
 authors = [
