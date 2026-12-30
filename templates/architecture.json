@@ -1,0 +1,22 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": "#0f172a",
+    "fps": 24,
+    "duration": 4.0
+  },
+  "diagram": {
+    "type": "architecture",
+    "title": "Microservice Architecture (JSON Template)",
+    "nodes": [
+      { "id": "api", "type": "module", "label": "API Gateway", "subtitle": "REST / Auth" },
+      { "id": "svc", "type": "service", "label": "Order Service", "subtitle": "Domain Logic" },
+      { "id": "db", "type": "db", "label": "Postgres DB", "subtitle": "Storage" }
+    ],
+    "edges": [
+      { "id": "e1", "from": "api", "to": "svc", "label": "POST /orders", "grow": [0.4, 1.4], "packet": [1.5, 2.5] },
+      { "id": "e2", "from": "svc", "to": "db", "label": "INSERT", "stroke": "#10b981", "grow": [1.8, 2.8], "packet": [2.9, 3.8] }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": "#0f172a",
+    "fps": 24,
+    "duration": 1.0
+  },
+  "diagram": {
+    "type": "architecture",
+    "title": "Narrated Walkthrough (JSON Template)",
+    "nodes": [
+      { "id": "api", "type": "module", "label": "API Gateway", "subtitle": "Entrypoint" },
+      { "id": "svc", "type": "service", "label": "Order Service", "subtitle": "Business Logic" },
+      { "id": "db", "type": "db", "label": "Postgres DB", "subtitle": "Durable State" }
+    ],
+    "edges": [
+      { "id": "ab", "from": "api", "to": "svc", "label": "dispatch", "stroke": "#38bdf8" },
+      { "id": "bc", "from": "svc", "to": "db", "label": "commit", "stroke": "#10b981" }
+    ]
+  },
+  "story": [
+    { "action": "step", "focus": "api", "note": "Step 1: request hits API Gateway", "dur": 1.4, "zoom": true },
+    { "action": "zoom", "target": "reset", "dur": 0.6 },
+    { "action": "link", "edge": "ab", "grow": 0.9, "packet": true },
+    { "action": "step", "focus": "svc", "note": "Step 2: Order Service processes logic", "dur": 1.4, "zoom": true },
+    { "action": "zoom", "target": "reset", "dur": 0.6 },
+    { "action": "link", "edge": "bc", "grow": 0.9, "packet": true },
+    { "action": "caption", "text": "Complete walkthrough rendered from JSON", "dur": 1.0 }
+  ]
+}

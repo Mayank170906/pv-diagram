@@ -46,8 +46,8 @@
 - [x] `Story` timeline expansion
 - [x] Unit tests and `demos/story_arch.py`
 
-## Phase 7 — `pv-dsl`  (Milestone: v0.3)
-- [ ] Schema and `load_scene`
-- [ ] CLI (`python -m pv_dsl`)
-- [ ] Templates (`architecture.json`, `sequence.json`, `flipbook.json`, `walkthrough.json`)
-- [ ] Tests and docs
+## Phase 7 — `pv-dsl`  (Milestone: v0.3 COMPLETE)
+- [x] Schema and `load_scene`
+- [x] CLI (`python -m pv_dsl` and `paintvid` script entry point)
+- [x] Templates (`architecture.json`, `sequence.json`, `flipbook.json`, `walkthrough.json`)
+- [x] Tests and docs

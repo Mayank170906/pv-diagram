@@ -1,0 +1,15 @@
+{
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "background": "#0f172a",
+    "fps": 12,
+    "duration": 2.0
+  },
+  "shapes": [
+    { "type": "text", "text": "Flipbook Template", "x": 320, "y": 40, "size": 28, "color": "#f8fafc", "anchor": "ma" }
+  ],
+  "sprites": [
+    { "source": "sheet", "path": "../assets/sprite_strip.png", "rows": 2, "cols": 4, "fps": 8, "x": 220, "y": 100, "w": 200, "h": 200 }
+  ]
+}
