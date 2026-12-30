@@ -71,11 +71,17 @@ def build_scene() -> Canvas:
 
 
 def main() -> None:
+    import pv_render  # noqa: F401 - attaches Canvas.render
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     canvas = build_scene()
     for t in (0.0, 0.5):
         out = canvas.save_frame(OUT_DIR / f"frames_t{str(t).replace('.', '_')}.png", t=t)
         print(f"Saved {out}")
+    mp4 = canvas.render(OUT_DIR / "frames_flipbook.mp4")
+    gif = canvas.render(OUT_DIR / "frames_flipbook.gif", fps=12)
+    print(f"Saved {mp4}")
+    print(f"Saved {gif}")
 
 
 if __name__ == "__main__":

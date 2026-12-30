@@ -36,11 +36,17 @@ def build_scene() -> Canvas:
 
 
 def main() -> None:
+    import pv_render  # noqa: F401 - attaches Canvas.render
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     canvas = build_scene()
     for t in (0.0, 2.0, 4.0):
         out = canvas.save_frame(OUT_DIR / f"anim_t{int(t)}.png", t=t)
         print(f"Saved {out}")
+    mp4 = canvas.render(OUT_DIR / "anim_motion.mp4")
+    gif = canvas.render(OUT_DIR / "anim_motion.gif", fps=15)
+    print(f"Saved {mp4}")
+    print(f"Saved {gif}")
 
 
 if __name__ == "__main__":

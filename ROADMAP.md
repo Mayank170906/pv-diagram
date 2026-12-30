@@ -27,11 +27,11 @@
 - [x] `SpriteShape` wrapper
 - [x] Unit tests and `demos/frames_flipbook.py`
 
-## Phase 4 — `pv-render`  (Milestone: v0.1)
-- [ ] `mp4.py` (`imageio` + `imageio-ffmpeg`)
-- [ ] `gif.py` (Pillow)
-- [ ] `Canvas.render(...)`
-- [ ] Unit tests and video demos
+## Phase 4 — `pv-render`  (Milestone: v0.1 COMPLETE)
+- [x] `mp4.py` (`imageio` + `imageio-ffmpeg`)
+- [x] `gif.py` (Pillow)
+- [x] `Canvas.render(...)`
+- [x] Unit tests and video demos
 
 ## Phase 5 — `pv-diagram`
 - [ ] Nodes (`ModuleNode`, `ClassNode`, `ServiceNode`, `DbNode`, `ActorNode`)

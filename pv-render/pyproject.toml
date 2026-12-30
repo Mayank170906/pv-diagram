@@ -11,6 +11,9 @@ dependencies = [
     "pv-core",
     "pv-anim",
     "pv-frames",
+    "numpy>=2.2.6",
+    "imageio>=2.38.0",
+    "imageio-ffmpeg>=0.8.2",
 ]
 
 [tool.uv.sources]
