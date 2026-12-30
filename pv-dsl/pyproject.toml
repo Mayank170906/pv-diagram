@@ -1,0 +1,29 @@
+[project]
+name = "pv-dsl"
+version = "0.1.0"
+description = "Declarative JSON/YAML scene loader and CLI for paintvid"
+readme = "README.md"
+authors = [
+    { name = "Mayank170906", email = "mayankchoudharysept17@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pv-core",
+    "pv-anim",
+    "pv-frames",
+    "pv-render",
+    "pv-diagram",
+    "pv-focus",
+]
+
+[tool.uv.sources]
+pv-core = { workspace = true }
+pv-anim = { workspace = true }
+pv-frames = { workspace = true }
+pv-render = { workspace = true }
+pv-diagram = { workspace = true }
+pv-focus = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8.14,<0.9.0"]
+build-backend = "uv_build"

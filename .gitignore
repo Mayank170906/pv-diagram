@@ -1,0 +1,23 @@
+# Virtual environment & uv
+.venv/
+
+# Build & packaging
+dist/
+build/
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Generated demo artifacts
+demos/out/
+
+# OS files
+.DS_Store
+Thumbs.db

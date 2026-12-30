@@ -1,0 +1,39 @@
+[project]
+name = "paintvid"
+version = "0.1.0"
+description = "Structured, script-driven video generator with animated technical diagrams"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "pv-core",
+    "pv-anim",
+    "pv-frames",
+    "pv-render",
+    "pv-diagram",
+    "pv-focus",
+    "pv-dsl",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+    "pv-core/tests",
+    "pv-anim/tests",
+    "pv-frames/tests",
+    "pv-render/tests",
+    "pv-diagram/tests",
+    "pv-focus/tests",
+    "pv-dsl/tests",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
