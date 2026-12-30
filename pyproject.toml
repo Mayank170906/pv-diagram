@@ -5,6 +5,9 @@ description = "Structured, script-driven video generator with animated technical
 requires-python = ">=3.10"
 dependencies = []
 
+[tool.uv]
+package = false
+
 [tool.uv.workspace]
 members = [
     "pv-core",
