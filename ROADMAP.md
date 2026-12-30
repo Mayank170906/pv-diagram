@@ -34,11 +34,11 @@
 - [x] Unit tests and video demos
 
 ## Phase 5 — `pv-diagram`
-- [ ] Nodes (`ModuleNode`, `ClassNode`, `ServiceNode`, `DbNode`, `ActorNode`)
-- [ ] Connectors (`Arrow`, routing, `grow`, packet)
-- [ ] Deterministic layouts (`grid`, `column`, `row`, `tree`)
-- [ ] Builders (architecture, component, sequence, dataflow, class)
-- [ ] Unit tests and `demos/diagram_arch.py`
+- [x] Nodes (`ModuleNode`, `ClassNode`, `ServiceNode`, `DbNode`, `ActorNode`)
+- [x] Connectors (`Arrow`, routing, `grow`, packet)
+- [x] Deterministic layouts (`grid`, `column`, `row`, `tree`)
+- [x] Builders (architecture, component, sequence, dataflow, class)
+- [x] Unit tests and `demos/diagram_arch.py`
 
 ## Phase 6 — `pv-focus`  (Milestone: v0.2)
 - [ ] `Camera` (`pan_to`, `zoom_to`, `follow`)
