@@ -2,11 +2,50 @@
 name = "paintvid"
 version = "0.1.0"
 description = "Structured, script-driven video generator with animated technical diagrams"
+readme = "README.md"
+authors = [
+    { name = "mayank", email = "mayankchoudharysept17@gmail.com" },
+]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "pillow>=10.0",
+    "numpy>=1.26",
+    "imageio>=2.31",
+    "imageio-ffmpeg>=0.4",
+]
 
-[tool.uv]
-package = false
+[project.scripts]
+paintvid = "pv_dsl.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "pv_core",
+    "pv_anim",
+    "pv_frames",
+    "pv_render",
+    "pv_diagram",
+    "pv_focus",
+    "pv_dsl",
+]
+
+[tool.setuptools.package-dir]
+pv_core = "pv-core/src/pv_core"
+pv_anim = "pv-anim/src/pv_anim"
+pv_frames = "pv-frames/src/pv_frames"
+pv_render = "pv-render/src/pv_render"
+pv_diagram = "pv-diagram/src/pv_diagram"
+pv_focus = "pv-focus/src/pv_focus"
+pv_dsl = "pv-dsl/src/pv_dsl"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
 
 [tool.uv.workspace]
 members = [
@@ -33,10 +72,4 @@ testpaths = [
     "pv-diagram/tests",
     "pv-focus/tests",
     "pv-dsl/tests",
-]
-
-[dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-    "ruff>=0.17.8",
 ]
