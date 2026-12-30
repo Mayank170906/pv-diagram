@@ -14,6 +14,13 @@ dependencies = [
     "imageio-ffmpeg>=0.4",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Mayank170906/pv-diagram"
+Repository = "https://github.com/Mayank170906/pv-diagram"
+PyPI = "https://pypi.org/project/paintvid/"
+Documentation = "https://github.com/Mayank170906/pv-diagram/tree/master/web-docx"
+LinkedIn = "https://www.linkedin.com/in/mayank170906/"
+
 [project.scripts]
 paintvid = "pv_dsl.__main__:main"
 

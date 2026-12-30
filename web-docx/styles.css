@@ -259,6 +259,90 @@ pre code {
   color: var(--accent);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-elev);
+  color: var(--text-bright);
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #0b1120;
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  color: #0b1120;
+  filter: brightness(1.08);
+}
+
+.author-line {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.author-line strong {
+  color: var(--text-bright);
+}
+
+.install-pill {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 13.5px;
+  color: #7dd3fc;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social-links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.social-links a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 section {
   margin-bottom: 52px;
   padding-top: 8px;
