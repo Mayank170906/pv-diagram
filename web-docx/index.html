@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>paintvid Documentation — web-docx</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="mobile-toggle" class="mobile-toggle" type="button">Menu</button>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">P</div>
+      <div>
+        <span class="brand-title">paintvid</span>
+        <span class="brand-sub">v0.3 • Complete Docs</span>
+      </div>
+    </div>
+
+    <input id="doc-search" class="search-box" type="search" placeholder="Search packages, APIs, guides...">
+
+    <nav class="nav-group">
+      <div class="nav-label">Getting Started</div>
+      <a class="nav-link active" href="#overview">Overview &amp; Graph</a>
+      <a class="nav-link" href="#quickstart">Quick Start</a>
+
+      <div class="nav-label">Packages (Bottom-Up)</div>
+      <a class="nav-link" href="#pv-core">pv-core <span class="pill pill-blue">Phase 1</span></a>
+      <a class="nav-link" href="#pv-anim">pv-anim <span class="pill pill-blue">Phase 2</span></a>
+      <a class="nav-link" href="#pv-frames">pv-frames <span class="pill pill-blue">Phase 3</span></a>
+      <a class="nav-link" href="#pv-render">pv-render <span class="pill pill-green">v0.1</span></a>
+      <a class="nav-link" href="#pv-diagram">pv-diagram <span class="pill pill-amber">Phase 5</span></a>
+      <a class="nav-link" href="#pv-focus">pv-focus <span class="pill pill-purple">v0.2</span></a>
+      <a class="nav-link" href="#pv-dsl">pv-dsl <span class="pill pill-purple">v0.3</span></a>
+
+      <div class="nav-label">Reference &amp; Ops</div>
+      <a class="nav-link" href="#recipes">End-to-End Recipes</a>
+      <a class="nav-link" href="#testing-publish">Testing, Build &amp; Publish</a>
+      <a class="nav-link" href="#markdown-docs">Markdown Reference</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <h1>paintvid Documentation</h1>
+      <p>
+        <strong>paintvid</strong> is a structured, script-driven Python video generator whose flagship
+        feature is animated technical and software-engineering diagrams. Built as a strict,
+        bottom-up <code>uv</code> workspace of 7 installable packages — zero scene tree, zero editor,
+        zero heavy game engine.
+      </p>
+      <div class="stat-row">
+        <div class="stat"><strong>7</strong> workspace packages</div>
+        <div class="stat"><strong>35</strong> passing tests</div>
+        <div class="stat"><strong>Python</strong> 3.10+ (pinned 3.12)</div>
+        <div class="stat"><strong>Exports</strong> PNG / MP4 / GIF</div>
+        <div class="stat"><strong>CLI</strong> <code>python -m pv_dsl</code></div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <h2>Overview &amp; Dependency Graph</h2>
+      <p>
+        Every package in <code>paintvid</code> has one clear job and may only import packages below it
+        in the dependency graph. This strict layering is enforced automatically on every test run by
+        <code>tests/test_import_lint.py</code>.
+      </p>
+
+      <div class="graph-box">
+        <svg viewBox="0 0 820 290" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="paintvid dependency graph">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <!-- Edges -->
+          <path d="M 150 145 L 235 65" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 150 145 L 235 145" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 150 145 L 235 225" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 375 65 L 435 145" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 375 145 L 435 145" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 375 65 L 435 225" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 375 225 L 435 225" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 580 225 L 645 145" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 580 145 L 645 145" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+          <path d="M 375 65 Q 520 15 655 120" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" fill="none" marker-end="url(#arr)"/>
+
+          <!-- pv-core -->
+          <rect x="20" y="115" width="130" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="85" y="142" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-core</text>
+          <text x="85" y="161" fill="#94a3b8" font-size="11" text-anchor="middle">shapes • path • color</text>
+
+          <!-- pv-anim -->
+          <rect x="240" y="35" width="135" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="307" y="62" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-anim</text>
+          <text x="307" y="81" fill="#94a3b8" font-size="11" text-anchor="middle">easing • keyframes</text>
+
+          <!-- pv-frames -->
+          <rect x="240" y="115" width="135" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="307" y="142" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-frames</text>
+          <text x="307" y="161" fill="#94a3b8" font-size="11" text-anchor="middle">sprites • flipbooks</text>
+
+          <!-- pv-diagram -->
+          <rect x="240" y="195" width="135" height="60" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="307" y="222" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-diagram</text>
+          <text x="307" y="241" fill="#94a3b8" font-size="11" text-anchor="middle">nodes • arrows • layouts</text>
+
+          <!-- pv-render -->
+          <rect x="440" y="115" width="140" height="60" rx="10" fill="#132a2e" stroke="#10b981" stroke-width="2"/>
+          <text x="510" y="142" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-render (v0.1)</text>
+          <text x="510" y="161" fill="#6ee7b7" font-size="11" text-anchor="middle">MP4 • GIF • PNG</text>
+
+          <!-- pv-focus -->
+          <rect x="440" y="195" width="140" height="60" rx="10" fill="#231942" stroke="#a78bfa" stroke-width="2"/>
+          <text x="510" y="222" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-focus (v0.2)</text>
+          <text x="510" y="241" fill="#c4b5fd" font-size="11" text-anchor="middle">camera • spotlight • Story</text>
+
+          <!-- pv-dsl -->
+          <rect x="650" y="115" width="150" height="60" rx="10" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+          <text x="725" y="142" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">pv-dsl (v0.3)</text>
+          <text x="725" y="161" fill="#e9d5ff" font-size="11" text-anchor="middle">JSON loader • CLI</text>
+        </svg>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>Bottom-Up &amp; Minimal</h4>
+          <p>Each layer works and is tested in isolation. Plain Python dicts, tuples, and dataclasses — no scene tree.</p>
+        </div>
+        <div class="card">
+          <h4>Offscreen RGBA Layers</h4>
+          <p>Shapes render to tight offscreen layers before compositing, making opacity, scale, and rotation uniform.</p>
+        </div>
+        <div class="card">
+          <h4>Deterministic Diagrams</h4>
+          <p><code>row</code>, <code>column</code>, <code>grid</code>, and <code>tree</code> layouts produce exact reproducible coordinates every run.</p>
+        </div>
+        <div class="card">
+          <h4>AI-Ready JSON Layer</h4>
+          <p>Describe full walkthroughs in JSON and render straight to MP4 with one <code>python -m pv_dsl</code> command.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <p>The entire repository uses <strong>uv</strong> workspaces — one shared <code>uv.lock</code> and one <code>.venv</code> at the repo root.</p>
+      <pre><code># 1. Install all 7 workspace members + dev dependencies (pytest, ruff)
+uv sync --all-packages
+
+# 2. Verify everything passes
+uv run pytest
+uv run ruff check .
+
+# 3. Run the flagship demos
+uv run python demos/core_poster.py        # Phase 1: static poster PNG
+uv run python demos/anim_motion.py        # Phase 2/4: motion MP4 + GIF
+uv run python demos/frames_flipbook.py    # Phase 3/4: flipbook MP4 + GIF
+uv run python demos/diagram_arch.py       # Phase 5: animated architecture MP4
+uv run python demos/story_arch.py         # Phase 6: narrated walkthrough MP4
+
+# 4. Render any JSON template directly from the CLI
+uv run python -m pv_dsl templates/architecture.json demos/out/dsl_arch.mp4
+uv run python -m pv_dsl templates/walkthrough.json demos/out/dsl_walkthrough.mp4</code></pre>
+      <div class="callout ok">
+        All generated demo artifacts are saved to <code>demos/out/</code> (git-ignored).
+      </div>
+    </section>
+
+    <!-- PV-CORE -->
+    <section id="pv-core">
+      <h2><code>pv-core</code> <span class="pill pill-blue">Phase 1 • Static Drawing</span></h2>
+      <p>
+        The "paint only" foundation. Draws primitives onto RGBA layers and composites them onto a <code>Canvas</code>.
+        Has zero concepts of time, animation, or video encoding. Runtime dependency: <code>pillow</code>.
+      </p>
+
+      <h3>Public API</h3>
+      <table>
+        <thead>
+          <tr><th>Symbol</th><th>Signature / Usage</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>parse_color</code></td><td><code>parse_color(value) -&gt; (r, g, b, a) | None</code></td><td>Parses <code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code>, <code>rgb()</code>, <code>rgba()</code> (alpha 0..1 or 0..255), named colors, and tuples.</td></tr>
+          <tr><td><code>Path</code></td><td><code>move_to / line_to / quad_to / cubic_to / close / sample(steps=24)</code></td><td>Fluent vector path builder flattened to polyline points.</td></tr>
+          <tr><td><code>Rect</code></td><td><code>Rect(x, y, w, h, fill=..., stroke=..., stroke_width=0, radius=0, ...)</code></td><td>Rectangle with optional rounded corners.</td></tr>
+          <tr><td><code>Circle</code></td><td><code>Circle(cx, cy, r, fill=..., stroke=..., stroke_width=0, ...)</code></td><td>Circle centered at <code>(cx, cy)</code>.</td></tr>
+          <tr><td><code>Ellipse</code></td><td><code>Ellipse(x, y, w, h, fill=..., stroke=..., stroke_width=0, ...)</code></td><td>Ellipse inside bounding box.</td></tr>
+          <tr><td><code>Polygon</code></td><td><code>Polygon(points, fill=..., stroke=..., stroke_width=0, ...)</code></td><td>Closed polygon from <code>[(x, y), ...]</code>.</td></tr>
+          <tr><td><code>Line</code></td><td><code>Line(x1, y1, x2, y2, stroke="white", stroke_width=2, ...)</code></td><td>Straight line segment.</td></tr>
+          <tr><td><code>Text</code></td><td><code>Text(text, x, y, font=None, size=24, color="white", anchor="la", bg=None, bg_padding=6, bg_radius=0)</code></td><td>Text with system font fallback, background pill, stroke, and <code>.measure()</code>.</td></tr>
+          <tr><td><code>Image</code></td><td><code>Image(source, x, y, w=None, h=None, ...)</code></td><td>Loads path or <code>PIL.Image</code>; caches resized RGBA copy keyed by <code>(w, h)</code>.</td></tr>
+          <tr><td><code>PathShape</code></td><td><code>PathShape(path, fill=None, stroke="white", stroke_width=2, closed=None, steps=24)</code></td><td>Draws a sampled <code>Path</code>.</td></tr>
+          <tr><td><code>Canvas</code></td><td><code>Canvas(width=1280, height=720, background="#0f172a")</code></td><td>Holds shapes sorted by <code>(z, insertion_order)</code>; <code>add()</code>, <code>render_frame()</code>, <code>save_frame()</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How to use</h3>
+      <pre><code>from pv_core import Canvas, Circle, Path, PathShape, Rect, Text
+
+canvas = Canvas(1280, 720, background="#0f172a")
+canvas.add(Rect(40, 40, 1200, 640, fill="#111827", stroke="#334155", stroke_width=2, radius=24))
+canvas.add(Circle(460, 310, 72, fill="#10b981", stroke="#a7f3d0", stroke_width=3))
+
+wave = Path().move_to(110, 520).cubic_to(320, 410, 520, 620, 760, 500)
+canvas.add(PathShape(wave, stroke="#38bdf8", stroke_width=6))
+canvas.add(Text("Hello paintvid", 640, 100, size=36, color="#f8fafc", anchor="ma"), z=5)
+
+canvas.save_frame("poster.png")</code></pre>
+    </section>
+
+    <!-- PV-ANIM -->
+    <section id="pv-anim">
+      <h2><code>pv-anim</code> <span class="pill pill-blue">Phase 2 • Time &amp; Keyframes</span></h2>
+      <p>
+        Adds animation over time without modifying <code>pv-core</code>'s API. Importing <code>pv_anim</code>
+        attaches <code>animate</code>, <code>set</code>, <code>show</code>, <code>visible_at</code>,
+        <code>value_at</code>, and <code>resolve</code> onto <code>pv_core.Shape</code>, and provides an
+        animated <code>Canvas</code> subclass with <code>fps</code>, <code>duration</code>, and <code>render_frame(t)</code>.
+      </p>
+
+      <h3>Easing Curves</h3>
+      <p><code>linear</code> • <code>ease_in</code> • <code>ease_out</code> • <code>ease_in_out</code> (default) • <code>ease_in_cubic</code> • <code>ease_out_cubic</code> • <code>hold</code></p>
+
+      <h3>Supported Interpolation Types</h3>
+      <table>
+        <thead><tr><th>Type</th><th>Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><code>int</code> / <code>float</code></td><td>Smooth linear interpolation after easing.</td></tr>
+          <tr><td>Color strings (<code>#hex</code>, <code>rgb()</code>, names)</td><td>Parsed to RGBA tuples and interpolated per channel.</td></tr>
+          <tr><td>Numeric <code>tuple</code> / <code>list</code></td><td>Element-wise interpolation when lengths match.</td></tr>
+          <tr><td><code>bool</code> / unknown types</td><td>Hold start value until <code>u &gt;= 1.0</code>, then switch.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How to use</h3>
+      <pre><code>from pv_anim import Canvas
+from pv_core import Rect
+
+canvas = Canvas(1280, 720, background="#0f172a", fps=30, duration=4.0)
+
+orb = Rect(140, 220, 120, 120, fill="#06b6d4", radius=24)
+orb.animate("x", [(0.0, 140), (2.0, 1020), (4.0, 140)], ease="ease_in_out")
+orb.animate("fill", [(0.0, "#06b6d4"), (2.0, "#facc15"), (4.0, "#06b6d4")])
+orb.animate("rotation", [(0.0, 0), (4.0, 360)], ease="linear")
+orb.animate("scale", [(0.0, 0.9), (2.0, 1.25), (4.0, 0.9)])
+orb.show(start=0.0, end=4.0)
+
+canvas.add(orb)
+canvas.save_frame("t2.png", t=2.0)</code></pre>
+    </section>
+
+    <!-- PV-FRAMES -->
+    <section id="pv-frames">
+      <h2><code>pv-frames</code> <span class="pill pill-blue">Phase 3 • Sprites &amp; Flipbooks</span></h2>
+      <p>
+        Minimal Godot-style frame-sequence animation with named clips (no state machine).
+        Supports three frame sources: image lists, grid sprite sheets, and procedural Python callbacks.
+      </p>
+
+      <h3>Public API</h3>
+      <table>
+        <thead><tr><th>Symbol</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>AnimatedSprite.from_images(sources, fps=12, loop=True)</code></td><td>Load frames from paths or PIL images.</td></tr>
+          <tr><td><code>AnimatedSprite.from_sheet(source, rows, cols, fps=12, loop=True)</code></td><td>Slice a grid sprite sheet left-to-right, top-to-bottom.</td></tr>
+          <tr><td><code>AnimatedSprite.from_callback(draw_frame_fn, n, fps=12, loop=True)</code></td><td>Generate <code>n</code> frames procedurally via <code>draw_frame_fn(i) -&gt; Image</code>.</td></tr>
+          <tr><td><code>sprite.play(name)</code></td><td>Switch to a named clip from <code>clips={"idle": ..., "walk": ...}</code> and reset.</td></tr>
+          <tr><td><code>sprite.update(dt)</code> / <code>.image</code> / <code>.finished</code></td><td>Step playback manually and inspect active frame / completion state.</td></tr>
+          <tr><td><code>SpriteShape(sprite, x, y, w=None, h=None, start=0.0, ...)</code></td><td><code>pv_core.Shape</code> wrapper so sprites live directly on the <code>pv-anim</code> timeline.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How to use</h3>
+      <pre><code>from pv_anim import Canvas
+from pv_frames import AnimatedSprite, SpriteShape
+
+strip = AnimatedSprite.from_sheet("assets/sprite_strip.png", rows=2, cols=4, fps=8, loop=True)
+canvas = Canvas(1280, 720, fps=24, duration=3.0)
+canvas.add(SpriteShape(strip, x=520, y=240, w=240, h=240))</code></pre>
+    </section>
+
+    <!-- PV-RENDER -->
+    <section id="pv-render">
+      <h2><code>pv-render</code> <span class="pill pill-green">Phase 4 • Milestone v0.1</span></h2>
+      <p>
+        Encodes any <code>pv_anim.Canvas</code> to real video using <code>imageio</code> + <code>imageio-ffmpeg</code>
+        (<code>libx264</code>, <code>quality=8</code>, <code>macro_block_size=1</code>) or looping GIF using Pillow.
+        Importing <code>pv_render</code> attaches <code>.render(...)</code> directly onto <code>pv_anim.Canvas</code>.
+      </p>
+
+      <h3>Public API</h3>
+      <table>
+        <thead><tr><th>Symbol</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>canvas.render(path, start=0, end=None, fps=None, quality=8, progress_every=30)</code></td><td>Dispatches by extension (<code>.mp4/.mov/.mkv/.webm</code>, <code>.gif</code>, <code>.png</code>).</td></tr>
+          <tr><td><code>write_mp4(canvas, path, ...)</code></td><td>Direct H.264 MP4 writer with helpful error if ffmpeg is missing.</td></tr>
+          <tr><td><code>write_gif(canvas, path, ...)</code></td><td>Direct looping GIF writer (<code>loop=0</code>).</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>import pv_render  # attaches Canvas.render
+
+canvas.render("out.mp4")                  # full duration H.264 MP4
+canvas.render("out.gif", fps=15)          # looping GIF
+canvas.render("thumb.png", start=2.0)     # single frame PNG</code></pre>
+    </section>
+
+    <!-- PV-DIAGRAM -->
+    <section id="pv-diagram">
+      <h2><code>pv-diagram</code> <span class="pill pill-amber">Phase 5 • Animated Diagrams</span></h2>
+      <p>
+        Software-engineering diagram primitives layered over <code>pv-core</code> and <code>pv-anim</code>.
+        Endpoints resolve dynamically at render time so arrows automatically follow animated nodes.
+      </p>
+
+      <h3>Nodes &amp; Anchors</h3>
+      <table>
+        <thead><tr><th>Node</th><th>Visual Style</th><th>Supported Anchors</th></tr></thead>
+        <tbody>
+          <tr><td><code>ModuleNode</code></td><td>Rounded box with top accent bar</td><td rowspan="5"><code>center</code> (<code>C</code>), <code>N</code>, <code>E</code>, <code>S</code>, <code>W</code>, <code>NE</code>, <code>NW</code>, <code>SE</code>, <code>SW</code><br><br>Call <code>node.anchor("E", t=...)</code></td></tr>
+          <tr><td><code>ClassNode</code></td><td>UML header divider + body</td></tr>
+          <tr><td><code>ServiceNode</code></td><td>Pill box with left status dot</td></tr>
+          <tr><td><code>DbNode</code></td><td>Database cylinder</td></tr>
+          <tr><td><code>ActorNode</code></td><td>Minimal user icon + label</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Connectors, Layouts &amp; Builders</h3>
+      <ul>
+        <li><strong><code>Arrow</code></strong>: routes <code>"straight"</code>, <code>"elbow"</code>, <code>"bezier"</code>; styles <code>"solid"</code>, <code>"dotted"</code>; progressive reveal <code>.grow(start, end)</code>; moving dot <code>.packet(start, end)</code>.</li>
+        <li><strong>Layouts</strong> (deterministic only): <code>row</code>, <code>column</code>, <code>grid</code>, <code>tree</code>.</li>
+        <li><strong>Builders</strong>: <code>build_architecture</code>, <code>build_component</code>, <code>build_sequence</code> (lifelines + horizontal messages), <code>build_dataflow</code>, <code>build_class</code>.</li>
+      </ul>
+
+      <pre><code>from pv_anim import Canvas
+from pv_diagram import Arrow, DbNode, ModuleNode, ServiceNode, row
+
+canvas = Canvas(1280, 720, fps=30, duration=4.5)
+a = ModuleNode("API Gateway", subtitle="REST / Auth", w=220, h=100)
+b = ServiceNode("Order Service", subtitle="Domain Logic", w=220, h=100)
+c = DbNode("Postgres DB", subtitle="Storage", w=220, h=110)
+
+row([a, b, c], x=160, y=300, gap=150)
+canvas.add(a); canvas.add(b); canvas.add(c)
+canvas.add(Arrow(a, "E", b, "W", label="POST /orders").grow(0.4, 1.4).packet(1.5, 2.5))
+canvas.add(Arrow(b, "E", c, "W", label="INSERT", stroke="#10b981").grow(1.8, 2.8))</code></pre>
+    </section>
+
+    <!-- PV-FOCUS -->
+    <section id="pv-focus">
+      <h2><code>pv-focus</code> <span class="pill pill-purple">Phase 6 • Milestone v0.2</span></h2>
+      <p>
+        Narration layer providing an animated canvas-level <code>Camera</code>, spotlight dimming,
+        razor-sharp screen-space captions (drawn <em>after</em> zoom so text never blurs), and a declarative <code>Story</code> timeline.
+      </p>
+
+      <h3>Public API</h3>
+      <table>
+        <thead><tr><th>Symbol</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>Camera(canvas)</code></td><td>Hooks <code>render_frame(t)</code>; provides <code>pan_to</code>, <code>zoom_to</code>, <code>reset</code>, <code>follow</code>, <code>add_caption</code>, <code>state_at(t)</code>.</td></tr>
+          <tr><td><code>highlight(canvas, targets, start, dur, dim_level=0.32)</code></td><td>Animates opacity keyframes on all non-focused shapes down and back up.</td></tr>
+          <tr><td><code>dim(shape, start, dur, level=0.35)</code></td><td>Dims a single shape temporarily.</td></tr>
+          <tr><td><code>Story(canvas)</code></td><td>Fluent builder: <code>.step(focus=, note=, dur=, zoom=)</code>, <code>.link(arrow_or_a, b, grow=, packet=)</code>, <code>.zoom(target, dur=)</code>, <code>.caption(text, dur=)</code>, <code>.build()</code>, <code>.play(out_path)</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code>import pv_render  # attaches Canvas.render
+from pv_focus import Story
+
+story = (
+    Story(canvas)
+    .step(focus=a, note="Step 1: request arrives at API Gateway", dur=1.6, zoom=True)
+    .zoom(None, dur=0.7)
+    .link(arrow_ab, grow=1.0, packet=True)
+    .step(focus=b, note="Step 2: Order Service validates &amp; prices", dur=1.6, zoom=True)
+    .zoom(None, dur=0.7)
+    .caption("Full architecture — narrated by pv-focus", dur=1.2)
+)
+story.play("story_arch.mp4")</code></pre>
+    </section>
+
+    <!-- PV-DSL -->
+    <section id="pv-dsl">
+      <h2><code>pv-dsl</code> <span class="pill pill-purple">Phase 7 • Milestone v0.3</span></h2>
+      <p>
+        Thin declarative JSON scene loader and CLI over the entire Python API. Designed so both
+        humans and AI agents can emit a JSON file and render a finished MP4 with one command.
+      </p>
+
+      <h3>CLI Usage</h3>
+      <pre><code># Render any JSON template to MP4, GIF, or PNG
+uv run python -m pv_dsl templates/architecture.json demos/out/dsl_arch.mp4
+uv run python -m pv_dsl templates/walkthrough.json demos/out/dsl_walkthrough.mp4
+
+# Using the installed console script entry point
+uv run paintvid templates/sequence.json out.mp4
+
+# Override FPS and time range
+uv run python -m pv_dsl templates/flipbook.json out.gif --fps 12 --start 0 --end 1.5</code></pre>
+
+      <h3>JSON Scene Example</h3>
+      <pre><code>{
+  "canvas": { "width": 1280, "height": 720, "background": "#0f172a", "fps": 24, "duration": 1.0 },
+  "diagram": {
+    "type": "architecture",
+    "title": "Narrated Walkthrough (JSON Template)",
+    "nodes": [
+      { "id": "api", "type": "module", "label": "API Gateway", "subtitle": "Entrypoint" },
+      { "id": "svc", "type": "service", "label": "Order Service", "subtitle": "Business Logic" },
+      { "id": "db", "type": "db", "label": "Postgres DB", "subtitle": "Durable State" }
+    ],
+    "edges": [
+      { "id": "ab", "from": "api", "to": "svc", "label": "dispatch", "stroke": "#38bdf8" },
+      { "id": "bc", "from": "svc", "to": "db", "label": "commit", "stroke": "#10b981" }
+    ]
+  },
+  "story": [
+    { "action": "step", "focus": "api", "note": "Step 1: request hits API Gateway", "dur": 1.4, "zoom": true },
+    { "action": "zoom", "target": "reset", "dur": 0.6 },
+    { "action": "link", "edge": "ab", "grow": 0.9, "packet": true },
+    { "action": "caption", "text": "Complete walkthrough rendered from JSON", "dur": 1.0 }
+  ]
+}</code></pre>
+
+      <div class="callout warn">
+        Malformed scenes raise <code>SceneValidationError</code> with exact JSON path locations, e.g.
+        <code>scene.shapes[0]: missing required field 'type'</code> or <code>scene.story[0].focus: unknown node id 'missing_id'</code>.
+      </div>
+    </section>
+
+    <!-- RECIPES -->
+    <section id="recipes">
+      <h2>End-to-End Recipes</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h4>1. Static Poster PNG</h4>
+          <p>Run <code>demos/core_poster.py</code> → writes <code>demos/out/core_poster.png</code> using shapes, bezier path, text pill, and sample badge image.</p>
+        </div>
+        <div class="card">
+          <h4>2. Animated Motion Clip</h4>
+          <p>Run <code>demos/anim_motion.py</code> → writes <code>anim_motion.mp4</code>, <code>anim_motion.gif</code>, and 3 stills at <code>t=0, 2, 4</code>.</p>
+        </div>
+        <div class="card">
+          <h4>3. Flipbook &amp; Sprite Sheet</h4>
+          <p>Run <code>demos/frames_flipbook.py</code> → combines a 12-frame procedural spinner with a sliced 4×2 sprite sheet.</p>
+        </div>
+        <div class="card">
+          <h4>4. Animated Architecture</h4>
+          <p>Run <code>demos/diagram_arch.py</code> → sequential growing arrows, moving packets, and a dotted bezier webhook.</p>
+        </div>
+        <div class="card">
+          <h4>5. Narrated Walkthrough</h4>
+          <p>Run <code>demos/story_arch.py</code> → zooms into each node, dims the rest, grows arrows, and renders crisp captions.</p>
+        </div>
+        <div class="card">
+          <h4>6. JSON → MP4 (No Code)</h4>
+          <p>Run <code>uv run python -m pv_dsl templates/architecture.json out.mp4</code> to render from pure JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTING & PUBLISHING -->
+    <section id="testing-publish">
+      <h2>Testing, Building &amp; Publishing</h2>
+      <pre><code># Run tests + ruff lint
+uv run pytest
+uv run ruff check .
+
+# Build wheel + sdist for any package (or all via Makefile)
+uv build --package pv-core --out-dir dist/pv-core
+make build-all
+
+# Manual publish order (when ready to release to PyPI)
+# 1. pv-core
+# 2. pv-anim, pv-frames
+# 3. pv-render
+# 4. pv-diagram
+# 5. pv-focus
+# 6. pv-dsl
+uv publish dist/pv-core/* --token "$PYPI_API_TOKEN"</code></pre>
+    </section>
+
+    <!-- MARKDOWN DOCS -->
+    <section id="markdown-docs">
+      <h2>Markdown Reference Files</h2>
+      <p>Full standalone Markdown pages are included inside <code>web-docx/docs/</code> for reading in editors or GitHub:</p>
+      <div class="md-links">
+        <a class="md-chip" href="docs/00-overview.md">00-overview.md</a>
+        <a class="md-chip" href="docs/01-pv-core.md">01-pv-core.md</a>
+        <a class="md-chip" href="docs/02-pv-anim.md">02-pv-anim.md</a>
+        <a class="md-chip" href="docs/03-pv-frames.md">03-pv-frames.md</a>
+        <a class="md-chip" href="docs/04-pv-render.md">04-pv-render.md</a>
+        <a class="md-chip" href="docs/05-pv-diagram.md">05-pv-diagram.md</a>
+        <a class="md-chip" href="docs/06-pv-focus.md">06-pv-focus.md</a>
+        <a class="md-chip" href="docs/07-pv-dsl.md">07-pv-dsl.md</a>
+        <a class="md-chip" href="docs/08-guides-and-publishing.md">08-guides-and-publishing.md</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      paintvid documentation (<code>web-docx/</code>) • Self-contained offline docs site • Author: mayank
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
